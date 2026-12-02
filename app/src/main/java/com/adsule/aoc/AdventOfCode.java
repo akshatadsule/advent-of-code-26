@@ -5,13 +5,14 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
-import com.adsule.aoc.days.Day01;
+import com.adsule.aoc.days.*;
 
 public class AdventOfCode {
     private static final Path INPUTS = Path.of("inputs");
 
     private static final List<Day> DAYS = List.of(
-        new Day01()
+        new Day01(),
+        new Day02()
     );
 
     public static void main(String[] args) throws IOException {
