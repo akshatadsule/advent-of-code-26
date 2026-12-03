@@ -11,8 +11,9 @@ public class AdventOfCode {
     private static final Path INPUTS = Path.of("inputs");
 
     private static final List<Day> DAYS = List.of(
-        new Day01(),
-        new Day02()
+            new Day01(),
+            new Day02(),
+            new Day03()
     );
 
     public static void main(String[] args) throws IOException {
