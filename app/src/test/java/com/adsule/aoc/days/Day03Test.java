@@ -93,6 +93,62 @@ public class Day03Test {
             #####
             """.lines().toList();
 
+    private static final List<String> EX11 = """
+            .#...
+            ....#
+            .....
+            #....
+            ...#.
+            """.lines().toList();
+
+    private static final List<String> EX12 = """
+            ..#..
+            .....
+            #...#
+            .....
+            ..#..
+            """.lines().toList();
+
+    private static final List<String> EX13 = """
+            ....#..
+            .......
+            #......
+            .......
+            ......#
+            .......
+            ..#....
+            """.lines().toList();
+
+    private static final List<String> EX14 = """
+            #..#..#
+            .......
+            .......
+            #..#..#
+            .......
+            .......
+            #..#..#
+            """.lines().toList();
+
+    private static final List<String> EX15 = """
+            ..#....
+            ....#..
+            .#....#
+            ...#...
+            #....#.
+            ..#....
+            ....#..
+            """.lines().toList();
+
+    private static final List<String> EX16 = """
+            #######
+            #######
+            #######
+            #######
+            #######
+            #######
+            #######
+            """.lines().toList();
+
     private static final Day03 day3 = new Day03();
 
     /** Pairs each example with its expected value; the name shows up in the test report. */
@@ -116,7 +172,14 @@ public class Day03Test {
 
     static Stream<Arguments> part2Examples() {
         return Stream.of(
-
+                example("EX1", 1, EX1),
+                example("EX11", 1, EX11),
+                example("EX12", 1, EX12),
+                example("EX13", 1, EX13),
+                example("EX14", 6, EX14),
+                example("EX15", 6, EX15),
+                example("EX4", 5, EX4),
+                example("EX16", 196, EX16)
         );
     }
 
@@ -125,6 +188,11 @@ public class Day03Test {
     void part1(int expected, List<String> input) {
         assertEquals(expected, day3.part1(input));
     }
+
+    @ParameterizedTest(name = "{1} -> {0}")
+    @MethodSource("part2Examples")
+    void part2(int expected, List<String> input) {
+        assertEquals(expected, day3.part2(input));
     }
 
 }
