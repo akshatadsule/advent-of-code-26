@@ -1,7 +1,6 @@
 package com.adsule.aoc.days;
 
 import org.junit.jupiter.api.Named;
-import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -13,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class Day03Test {
 
-    private static final List<String> EX_1_1 = """
+    private static final List<String> EX1 = """
             #...#
             .....
             .....
@@ -21,7 +20,7 @@ public class Day03Test {
             #...#
             """.lines().toList();
 
-    private static final List<String> EX_1_2 = """
+    private static final List<String> EX2 = """
             .#..#
             .....
             .....
@@ -29,7 +28,7 @@ public class Day03Test {
             .....
             """.lines().toList();
 
-    private static final List<String> EX_1_3 = """
+    private static final List<String> EX3 = """
             .....
             .....
             .##..
@@ -37,7 +36,7 @@ public class Day03Test {
             .....
             """.lines().toList();
 
-    private static final List<String> EX_1_4 = """
+    private static final List<String> EX4 = """
             #.###
             .##.#
             ##.##
@@ -45,14 +44,14 @@ public class Day03Test {
             .##.#
             """.lines().toList();
 
-    private static final List<String> EX_2_1 = """
+    private static final List<String> EX5 = """
             #..#
             .##.
             .##.
             #..#
             """.lines().toList();
 
-    private static final List<String> EX_2_2 = """
+    private static final List<String> EX6 = """
             #...#
             .....
             ..#.#
@@ -60,7 +59,7 @@ public class Day03Test {
             #.#.#
             """.lines().toList();
 
-    private static final List<String> EX_2_3 = """
+    private static final List<String> EX7 = """
             #...#..
             .......
             ..#...#
@@ -70,7 +69,7 @@ public class Day03Test {
             ..#...#
             """.lines().toList();
 
-    private static final List<String> EX_2_4 = """
+    private static final List<String> EX8 = """
             .##..
             .##.#
             .....
@@ -78,7 +77,7 @@ public class Day03Test {
             ..##.
             """.lines().toList();
 
-    private static final List<String> EX_5_1 = """
+    private static final List<String> EX9 = """
             #.#.#
             .....
             #.#.#
@@ -86,7 +85,7 @@ public class Day03Test {
             #.#.#
             """.lines().toList();
 
-    private static final List<String> EX_30_1 = """
+    private static final List<String> EX10 = """
             #####
             #####
             #####
@@ -103,24 +102,29 @@ public class Day03Test {
 
     static Stream<Arguments> part1Examples() {
         return Stream.of(
-                example("EX_1_1", 1, EX_1_1),
-                example("EX_1_2", 1, EX_1_2),
-                example("EX_1_3", 1, EX_1_3),
-                example("EX_1_4", 1, EX_1_4),
-                example("EX_2_1", 2, EX_2_1),
-                example("EX_2_2", 2, EX_2_2),
-                example("EX_2_3", 2, EX_2_3),
-                example("EX_2_4", 2, EX_2_4),
-                example("EX_5_1", 5, EX_5_1),
-                example("EX_30_1", 30, EX_30_1));
+                example("EX1", 1, EX1),
+                example("EX2", 1, EX2),
+                example("EX3", 1, EX3),
+                example("EX4", 1, EX4),
+                example("EX5", 2, EX5),
+                example("EX6", 2, EX6),
+                example("EX7", 2, EX7),
+                example("EX8", 2, EX8),
+                example("EX9", 5, EX9),
+                example("EX10", 30, EX10));
     }
 
-    @Nested
-    class Part1 {
-        @ParameterizedTest(name = "{1} -> {0}")
-        @MethodSource("com.adsule.aoc.days.Day03Test#part1Examples")
-        void part1(int expected, List<String> input) {
-            assertEquals(expected, day3.part1(input));
-        }
+    static Stream<Arguments> part2Examples() {
+        return Stream.of(
+
+        );
     }
+
+    @ParameterizedTest(name = "{1} -> {0}")
+    @MethodSource("part1Examples")
+    void part1(int expected, List<String> input) {
+        assertEquals(expected, day3.part1(input));
+    }
+    }
+
 }
