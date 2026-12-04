@@ -1,12 +1,13 @@
 package com.adsule.aoc.days;
 
-import org.junit.jupiter.api.Named;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import java.util.List;
 import java.util.stream.Stream;
+
+import static com.adsule.aoc.TestUtils.example;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -151,10 +152,6 @@ public class Day03Test {
 
     private static final Day03 day3 = new Day03();
 
-    /** Pairs each example with its expected value; the name shows up in the test report. */
-    private static Arguments example(String name, int expected, List<String> input) {
-        return Arguments.of(expected, Named.of(name, input));
-    }
 
     static Stream<Arguments> part1Examples() {
         return Stream.of(
