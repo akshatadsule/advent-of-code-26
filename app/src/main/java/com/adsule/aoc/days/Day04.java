@@ -2,6 +2,7 @@ package com.adsule.aoc.days;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import com.adsule.aoc.Day;
 
@@ -63,5 +64,13 @@ public class Day04 implements Day {
         return input.stream()
             .mapToInt(this::findMinPatternSize)
             .sum();
+    }
+
+    @Override 
+    public Object part2(List<String> input) {
+        String combinedInput = input.stream()
+        .collect(Collectors.joining());
+
+        return part1(List.of(combinedInput));
     }
 }

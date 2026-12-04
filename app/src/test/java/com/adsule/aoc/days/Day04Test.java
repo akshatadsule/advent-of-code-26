@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import java.util.List;
 import java.util.stream.Stream;
 
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -29,5 +30,27 @@ public class Day04Test {
     @MethodSource("part1Examples")
     void part1(int expected, List<String> input) {
         assertEquals(expected, day4.part1(input));
+    }
+
+    @Test 
+    void part2() {
+        List<String> input = """
+        rro??
+        ?g
+        ?g???
+        ??r?????
+        ??g?
+        ??
+        yy?v?o
+        ???v
+        b?g??
+        ?y??v?or
+        ????r?o
+        ??
+        ?????
+        ?r??v?r
+        """.lines().toList();
+
+        assertEquals(16, day4.part2(input));
     }
 }
