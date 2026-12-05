@@ -1,8 +1,7 @@
 package com.adsule.aoc.days;
 
 import java.util.List;
-import java.util.Optional;
-import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
 import com.adsule.aoc.Day;
 
@@ -13,50 +12,29 @@ public class Day04 implements Day {
         return 4;
     }
 
-    private Optional<String> canMatchPattern(String pattern, String code) {
-        StringBuilder newPattern = new StringBuilder(pattern);
-        for(int i = 0; i < code.length(); i++) {
-            char codeC = code.charAt(i);
-            char patternC = pattern.charAt(i);
-
-            if(codeC == patternC || codeC == '?' || patternC == '?') {
-                if(codeC == '?') {
+    private static boolean hasPeriod(String code, int length) {
+        for(int offset = 0; offset < length; offset++) {
+            char expected = '?';
+            for(int j = offset; j < code.length(); j += length) {
+                char c = code.charAt(j);
+                if(c == '?') {
                     continue;
                 }
-                newPattern.setCharAt(i, codeC);
-            } else {
-                return Optional.empty();
+                if(expected == '?') {
+                    expected = c;
+                } else if (c != expected) {
+                    return false;
+                }
             }
         }
-
-        return Optional.of(newPattern.toString());
+        return true;
     }
 
     private int findMinPatternSize(String code) {
-        for(int i = 1; i < code.length(); i++) {
-            String pattern = "?".repeat(i);
-
-            boolean allMatch = true;
-
-            for(int j = 0; j < code.length(); j += i) {
-                int endIndex = Math.min(j + i, code.length());
-                String subString = code.substring(j, endIndex);
-
-                Optional<String> newPattern = canMatchPattern(pattern, subString);
-                if(newPattern.isPresent()) {
-                    pattern = newPattern.get();
-                } else {
-                    allMatch = false;
-                    break;
-                }
-            }
-
-            if(allMatch) {
-                return i;
-            }
-        }
-
-        return code.length(); // should never hit
+        return IntStream.range(1, code.length())
+                .filter(length -> hasPeriod(code, length))
+                .findFirst()
+                .orElse(-1);
     }
 
     @Override
@@ -68,9 +46,7 @@ public class Day04 implements Day {
 
     @Override 
     public Object part2(List<String> input) {
-        String combinedInput = input.stream()
-        .collect(Collectors.joining());
-
-        return part1(List.of(combinedInput));
+        String combinedInput = String.join("", input);
+        return findMinPatternSize(combinedInput);
     }
 }
