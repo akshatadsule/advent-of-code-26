@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class Day06Test {
@@ -23,5 +24,10 @@ public class Day06Test {
     @Test
     void part1() {
         assertEquals(6, day6.part1(input));
+    }
+
+    @Test
+    void part2() {
+        assertDoesNotThrow(() -> day6.part2(input));
     }
 }
