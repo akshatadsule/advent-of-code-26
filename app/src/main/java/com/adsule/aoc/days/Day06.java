@@ -67,8 +67,11 @@ public class Day06 implements Day {
                             Set::retainAll
                     );
 
-            if(intersection.size() == 1) {
-                System.out.println("Manhattan distance = " + (counter + 1));
+            if(!intersection.isEmpty()) {
+                if(intersection.size() != 1) {
+                    throw new IllegalStateException("Multiple points found equidistant from center");
+                }
+                System.out.println("[debug] manhattan distance to center = " + (counter + 1));
                 return intersection.stream().findFirst().get();
             }
 
