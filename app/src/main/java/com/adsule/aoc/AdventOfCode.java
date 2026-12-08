@@ -19,7 +19,7 @@ public class AdventOfCode {
             new Day06()
     );
 
-    public static void main(String[] args) throws IOException {
+    static void main(String[] args) throws IOException {
         for (Day day : selectDays(args)) {
             run(day);
         }

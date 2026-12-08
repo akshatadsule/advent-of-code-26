@@ -3,9 +3,6 @@ package com.adsule.aoc.days;
 import com.adsule.aoc.Day;
 
 import java.util.*;
-import java.util.concurrent.atomic.AtomicInteger;
-import java.util.function.Function;
-import java.util.stream.Collectors;
 
 public class Day06 implements Day {
     @Override
