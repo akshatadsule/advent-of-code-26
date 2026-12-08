@@ -6,6 +6,7 @@ import java.nio.file.Path;
 import java.util.List;
 
 import com.adsule.aoc.days.*;
+import com.adsule.aoc.days.Day07.Day07;
 
 public class AdventOfCode {
     private static final Path INPUTS = Path.of("inputs");
@@ -16,7 +17,8 @@ public class AdventOfCode {
             new Day03(),
             new Day04(),
             new Day05(),
-            new Day06()
+            new Day06(),
+            new Day07()
     );
 
     static void main(String[] args) throws IOException {
